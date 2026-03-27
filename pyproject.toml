@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "crystal-structure-extraction"
+version = "0.1.0"
+description = "Extract a single molecule from a molecular crystal CIF file"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "networkx>=3.0",
+  "numpy>=1.24",
+  "pymatgen>=2024.0.0",
+  "xyzgraph>=1.6.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+extract-molecule = "crystal_extractor.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crystal_extractor"]
